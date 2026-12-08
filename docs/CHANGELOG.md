@@ -1,0 +1,16 @@
+# Mudanças
+
+## v0.1 (08/12/2026)
+
+Primeira versão sandbox. Você dirige um carro popular por uma cidade de 64 quarteirões e tenta não perder a carteira.
+
+- Física arcade: arranca, derrapa no freio de mão, bate e quica nos prédios.
+- Buracos com nome e idade, quebra-molas sem pintura, limites de velocidade absurdos (alguns tapados por outdoor de candidato) e radares.
+- Guardas multam por motivos criativos. Dá pra molhar a mão, mas às vezes é a corregedoria.
+- Pedestres no celular atravessam fora da faixa e saem voando se atropelados. Galinhas atravessam em bando.
+- Carro oficial com sirene, anunciado antes de chegar, que vem pra cima de você. Se ele bater, a multa é sua.
+- Atenção do Estado (estrelas): com 3, o guincho persegue e leva o carro pro pátio.
+- Resoluções do Contran no meio do jogo: farol de dia, kit de primeiros socorros (farmácia), extintor (posto). Depois são revogadas.
+- Corridas do app Leva Aí: o app fica com 40%, a gorjeta é R$ 0,50 e a nota cai por qualquer motivo.
+- Oficina do Vixe: o orçamento dobra depois que o carro está desmontado.
+- Com 20 pontos: "Você perdeu a carteira. O Brasil não."
