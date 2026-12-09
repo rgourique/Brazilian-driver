@@ -1,5 +1,10 @@
 # Mudanças
 
+## v0.3 (08/12/2026), pedido do Rafael
+
+- **Acelerador virou um cursor vertical** no canto direito. Quanto mais alto o polegar, mais rápido o carro vai: no meio, metade da velocidade; no topo, o máximo do seu nível. Soltou, o cursor volta para baixo e o carro vai parando.
+- Freio, freio de mão, farol e buzina foram para o lado do cursor.
+
 ## v0.2 (08/12/2026), a partir das primeiras impressões do Rafael
 
 - O carro começa como **Aprendiz, limitado a 40 km/h**. A cada poucas corridas você é promovido e o carro libera mais velocidade (55, 70, 90, 110 e, no topo, "Carro oficial" com 130).

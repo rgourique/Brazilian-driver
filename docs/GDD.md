@@ -88,7 +88,7 @@ Cada item do banco de piadas marcado como (obs) vira um sistema que aparece pela
 
 - **Celular deitado**, com os dois polegares (confirmado pelo Rafael em 08/12).
 - Polegar esquerdo: **volante desenhado no canto esquerdo**, que se gira com o dedo (pedido do Rafael em 08/12). Tocar longe do volante e arrastar para os lados também funciona.
-- Polegar direito: acelerar, frear/ré, freio de mão. Botões pequenos para buzina e farol.
+- Polegar direito: **acelerador em cursor vertical** (pedido do Rafael em 08/12). A altura do cursor define a velocidade-alvo, e ele volta para baixo ao soltar. Ao lado ficam freio/ré, freio de mão e os botões pequenos de buzina e farol.
 - No computador: setas ou WASD, espaço para o freio de mão, H para buzina e F para o farol.
 
 ## Direção de arte e câmera

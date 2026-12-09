@@ -4,7 +4,7 @@ Ordem de prioridade. Itens marcados com 🗣️ precisam de decisão do Rafael a
 
 ## Aguardando o Rafael
 
-- [ ] 🗣️ Jogar a v0.2: o volante e o mapa girando ficaram bons? 40 km/h no começo é lento demais ou certo? O que fez rir?
+- [ ] 🗣️ Jogar a v0.3: o volante, o cursor do acelerador e o mapa girando ficaram bons? O cursor deveria ficar parado onde o dedo largou (como alavanca) ou voltar sozinho (como pedal)? 40 km/h no começo é lento demais ou certo? O que fez rir?
 - [ ] 🗣️ O jogo começa já com a provisória (como na v0.1) ou a pé/de bike, tirando a carteira dentro da cidade?
 - [ ] 🗣️ Engine final: continuar em HTML5 (Claude testa e publica sozinho) ou migrar para Godot?
 
@@ -23,6 +23,8 @@ Ordem de prioridade. Itens marcados com 🗣️ precisam de decisão do Rafael a
 11. [ ] Salvar progresso (dinheiro, pontos) no navegador
 
 ## Feito
+
+- [x] 08/12/2026: v0.3. Acelerador em cursor vertical, com aceleração proporcional.
 
 - [x] 08/12/2026: v0.2. Carro de aprendiz (40 km/h) com promoções por corridas, mapa girando em volta do carro, volante no canto esquerdo, zoom pela velocidade, minimapa girando. Celular deitado confirmado.
 

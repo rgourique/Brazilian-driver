@@ -22,11 +22,18 @@
     justify-content:center;font-weight:800;font-size:13px;letter-spacing:.5px;color:#fff;
     background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);text-align:center;line-height:1.05}
   .btn.down{background:rgba(255,255,255,.38)}
-  #gas{right:calc(18px + env(safe-area-inset-right));bottom:22px;width:96px;height:96px;background:rgba(46,204,113,.28);border-color:rgba(46,204,113,.8)}
-  #brake{right:calc(126px + env(safe-area-inset-right));bottom:26px;width:78px;height:78px;background:rgba(231,76,60,.28);border-color:rgba(231,76,60,.8)}
-  #hand{right:calc(30px + env(safe-area-inset-right));bottom:132px;width:62px;height:62px;font-size:11px}
-  #horn{right:calc(112px + env(safe-area-inset-right));bottom:128px;width:52px;height:52px;font-size:20px}
-  #light{right:calc(176px + env(safe-area-inset-right));bottom:128px;width:52px;height:52px;font-size:20px}
+  /* acelerador: cursor vertical (embaixo = solto, em cima = pé no fundo); volta sozinho ao soltar */
+  #gas{position:absolute;pointer-events:auto;right:calc(16px + env(safe-area-inset-right));bottom:18px;width:74px;height:230px;
+    border-radius:16px;background:rgba(0,0,0,.28);border:2px solid rgba(46,204,113,.8);overflow:hidden;touch-action:none}
+  #gasFill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgba(46,204,113,.25),rgba(46,204,113,.55))}
+  #gasKnob{position:absolute;left:6px;right:6px;height:38px;bottom:4px;border-radius:10px;background:#2ecc71;
+    border:2px solid #0f5132;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#0f2a1a}
+  #gas.free #gasFill,#gas.free #gasKnob{transition:all .15s ease-out}
+  #gasLbl{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:rgba(255,255,255,.75);pointer-events:none}
+  #brake{right:calc(104px + env(safe-area-inset-right));bottom:20px;width:80px;height:80px;background:rgba(231,76,60,.28);border-color:rgba(231,76,60,.8)}
+  #hand{right:calc(112px + env(safe-area-inset-right));bottom:112px;width:62px;height:62px;font-size:11px}
+  #horn{right:calc(196px + env(safe-area-inset-right));bottom:24px;width:52px;height:52px;font-size:20px}
+  #light{right:calc(196px + env(safe-area-inset-right));bottom:88px;width:52px;height:52px;font-size:20px}
   #light.lit{background:rgba(255,221,87,.45);border-color:#ffdd57}
   #pop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
     background:rgba(0,0,0,.55);z-index:10}
@@ -57,7 +64,7 @@
     <circle r="15" fill="#2a2a2e" stroke="#111" stroke-width="2"/>
     <text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#ffdd57" font-family="sans-serif">BD</text>
   </svg></div>
-  <div class="btn" id="gas">ACELERA</div>
+  <div id="gas" class="free"><div id="gasFill"></div><div id="gasLbl">ACELERA ▲</div><div id="gasKnob">▲</div></div>
   <div class="btn" id="brake">FREIO<br>RÉ</div>
   <div class="btn" id="hand">FREIO<br>DE MÃO</div>
   <div class="btn" id="horn">📯</div>
@@ -77,7 +84,7 @@
    ========================================================================== */
 
 // ---------- Constantes ----------
-const VERSION = 'v0.2';
+const VERSION = 'v0.3';
 const T = 48;            // tamanho do tile em px de mundo
 const N = 66;            // tiles por lado (8 quarteirões de 8 + 2 da última rua)
 const NB = 8;            // quarteirões por lado
@@ -276,18 +283,27 @@ if (isTouch) document.getElementById('touch').classList.add('on');
     el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); touchState[key] = true; el.classList.add('down'); });
     const up = () => { touchState[key] = false; el.classList.remove('down'); };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); };
-  hold('gas', 'gas'); hold('brake', 'brake'); hold('hand', 'hand');
+  hold('brake', 'brake'); hold('hand', 'hand');
+  // acelerador vertical: a posição do dedo na trilha define quanto acelera (0 a 1)
+  const gas = document.getElementById('gas'), gFill = document.getElementById('gasFill'), gKnob = document.getElementById('gasKnob');
+  let gasId = null;
+  const setGas = v => { touchState.gas = v; const r = gas.clientHeight - 46; gKnob.style.bottom = (4 + v * r) + 'px'; gFill.style.height = (v * 100) + '%'; };
+  const gasFrom = e => { const r = gas.getBoundingClientRect(); setGas(clamp((r.bottom - 23 - e.clientY) / (r.height - 46), 0, 1)); };
+  gas.addEventListener('pointerdown', e => { if (gasId !== null) return; gasId = e.pointerId; gas.setPointerCapture(e.pointerId); gas.classList.remove('free'); gasFrom(e); });
+  gas.addEventListener('pointermove', e => { if (e.pointerId === gasId) gasFrom(e); });
+  const gasUp = e => { if (e.pointerId !== gasId) return; gasId = null; gas.classList.add('free'); setGas(0); };
+  gas.addEventListener('pointerup', gasUp); gas.addEventListener('pointercancel', gasUp);
   document.getElementById('horn').addEventListener('pointerdown', horn);
   document.getElementById('light').addEventListener('pointerdown', toggleFarol);
 })();
 function readInput() {
-  input.gas = !!(keys.ArrowUp || keys.KeyW || touchState.gas);
+  input.gas = Math.max(keys.ArrowUp || keys.KeyW ? 1 : 0, +touchState.gas || 0);
   input.brake = !!(keys.ArrowDown || keys.KeyS || touchState.brake);
   input.hand = !!(keys.Space || touchState.hand);
   input.steer = (keys.ArrowLeft || keys.KeyA ? -1 : 0) + (keys.ArrowRight || keys.KeyD ? 1 : 0) + touchState.steer;
   input.steer = clamp(input.steer, -1, 1);
 }
-function clearInput() { for (const k in keys) keys[k] = false; Object.assign(touchState, { gas: false, brake: false, hand: false, steer: 0 });
+function clearInput() { for (const k in keys) keys[k] = false; Object.assign(touchState, { gas: 0, brake: false, hand: false, steer: 0 });
   document.querySelectorAll('.btn.down').forEach(b => b.classList.remove('down')); }
 function toggleFarol() { if (paused) return; farol = !farol; document.getElementById('light').classList.toggle('lit', farol);
   floatAt(player.x, player.y - 30, farol ? 'Farol aceso' : 'Farol apagado', '#ffdd57'); }
@@ -387,9 +403,10 @@ function updatePlayer(dt) {
   const p = player, fx = Math.cos(p.a), fy = Math.sin(p.a);
   let vf = p.vx * fx + p.vy * fy, vr = -p.vx * fy + p.vy * fx;
   const maxF = maxV() * (1 - 0.55 * p.dmg / 100);
-  if (input.gas) vf += ACC * dt * (vf < 0 ? 2.5 : 1);
+  // acelerador parcial: acelera menos e mira numa velocidade proporcional ao quanto o cursor subiu
+  if (input.gas > 0 && (vf < maxF * input.gas || vf < 0)) vf += ACC * dt * (0.35 + 0.65 * input.gas) * (vf < 0 ? 2.5 : 1);
   if (input.brake) { if (vf > 10) vf -= BRAKE * dt; else vf -= REV * dt; }
-  if (!input.gas && !input.brake) vf -= Math.sign(vf) * Math.min(Math.abs(vf), ROLL * dt);
+  if ((!input.gas || vf > maxF * input.gas + 5) && !input.brake) vf -= Math.sign(vf) * Math.min(Math.abs(vf), ROLL * dt);
   if (vf > maxF) vf = Math.max(maxF, vf - 400 * dt);
   vf = Math.max(vf, -MAXREV);
   if (tileAtW(p.x, p.y) === 3) vf *= 1 - 1.2 * dt; // grama
@@ -1134,7 +1151,7 @@ reset();
 requestAnimationFrame(frame);
 popup('Brazilian Driver', `
   <p><b>Protótipo sandbox ${VERSION}.</b> Uma cidade inteira para dirigir. O perigo não é o crime: é o Brasil.</p>
-  <p class="small">📱 <b>Celular deitado:</b> gire o volante com o polegar esquerdo; à direita, ACELERA, FREIO/RÉ e FREIO DE MÃO. 💡 farol, 📯 buzina.<br>
+  <p class="small">📱 <b>Celular deitado:</b> gire o volante com o polegar esquerdo; à direita, o cursor ACELERA (quanto mais alto, mais rápido), FREIO/RÉ e FREIO DE MÃO. 💡 farol, 📯 buzina.<br>
   ⌨️ <b>Teclado:</b> setas ou WASD, espaço = freio de mão, F = farol, H = buzina.</p>
   <p class="small">Você começa como aprendiz, a 40 km/h; cada promoção libera mais velocidade. Faça corridas do app (seta verde), fuja de buracos, radares, guardas e do carro oficial. Siga as resoluções do Contran. Com 20 pontos, a carteira já era. Com 3 estrelas, vem o guincho.</p>`,
   [{ label: 'DIRIGIR', fn: () => { started = true; initAudio(); if (W < H) toast('Dica: deite o celular para jogar melhor', '#ccc', 4); } }]);
