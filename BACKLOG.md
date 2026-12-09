@@ -4,14 +4,13 @@ Ordem de prioridade. Itens marcados com 🗣️ precisam de decisão do Rafael a
 
 ## Aguardando o Rafael
 
-- [ ] 🗣️ Jogar a v0.1 e dizer: dirigir está gostoso? O que fez rir? O que irrita?
-- [ ] 🗣️ Celular deitado (dois polegares) ou em pé (uma mão)?
+- [ ] 🗣️ Jogar a v0.2: o volante e o mapa girando ficaram bons? 40 km/h no começo é lento demais ou certo? O que fez rir?
 - [ ] 🗣️ O jogo começa já com a provisória (como na v0.1) ou a pé/de bike, tirando a carteira dentro da cidade?
 - [ ] 🗣️ Engine final: continuar em HTML5 (Claude testa e publica sozinho) ou migrar para Godot?
 
 ## Próximos (em ordem)
 
-1. [ ] Ajustes da v0.1 a partir do retorno do Rafael
+1. [ ] Ajustes da v0.2 a partir do retorno do Rafael
 2. [ ] Motoboy no corredor (passa raspando, quebra o retrovisor, a culpa é sua)
 3. [ ] Semáforos nos cruzamentos (amarelo "que ainda dava", piscando amarelo desde 2019)
 4. [ ] Carroça com cavalo; bater causa explosão e o cavalo sai ileso (pedido de 13/11)
@@ -24,5 +23,7 @@ Ordem de prioridade. Itens marcados com 🗣️ precisam de decisão do Rafael a
 11. [ ] Salvar progresso (dinheiro, pontos) no navegador
 
 ## Feito
+
+- [x] 08/12/2026: v0.2. Carro de aprendiz (40 km/h) com promoções por corridas, mapa girando em volta do carro, volante no canto esquerdo, zoom pela velocidade, minimapa girando. Celular deitado confirmado.
 
 - [x] 08/12/2026: v0.1. Cidade 8×8 quarteirões com prédios em falso 3D, física arcade, controles de toque e teclado, trânsito que segue as faixas, buracos com nome, quebra-molas sem pintura, limites absurdos (alguns tapados por outdoor de candidato), radares, guardas com motivos criativos e opção de molhar a mão, pedestres no celular, galinhas, carro oficial com aviso, guincho com 3 estrelas, resoluções do Contran (farol, kit, extintor), corridas do app Leva Aí, Oficina do Vixe, carteira suspensa com 20 pontos.

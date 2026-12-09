@@ -1,5 +1,14 @@
 # Mudanças
 
+## v0.2 (08/12/2026), a partir das primeiras impressões do Rafael
+
+- O carro começa como **Aprendiz, limitado a 40 km/h**. A cada poucas corridas você é promovido e o carro libera mais velocidade (55, 70, 90, 110 e, no topo, "Carro oficial" com 130).
+- **O mapa gira em volta do carro**, que fica sempre apontando para cima. O minimapa gira junto e mostra setinhas na borda para os destinos longe.
+- **Volante desenhado no canto esquerdo**: gire com o polegar. Tocar longe dele e arrastar para os lados também vira.
+- **Zoom como no GTA2**: parado, a câmera fica perto; acelerando, ela se afasta.
+- O trânsito ficou um pouco mais lento e o guincho corre menos que você, então dá para fugir. O carro oficial continua mais rápido.
+- Prazos das corridas recalculados para a velocidade do aprendiz.
+
 ## v0.1 (08/12/2026)
 
 Primeira versão sandbox. Você dirige um carro popular por uma cidade de 64 quarteirões e tenta não perder a carteira.

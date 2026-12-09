@@ -35,6 +35,7 @@ DIRIGIR PELA CIDADE ──► MISSÕES (ganhar R$) ──► CUSTOS (multa, mec�
 
 - **Dinheiro (R$):** ganho em missões, perdido em tudo o mais.
 - **Pontos na carteira:** a "vida" do jogador. Leve 3, média 4, grave 5, gravíssima 7. Com 20, a carteira é suspensa e a partida acaba ("Você perdeu a carteira. O Brasil não.").
+- **Velocidade como progressão** (pedido do Rafael em 08/12): o jogador começa como Aprendiz, com o carro limitado a 40 km/h. Cada promoção, conquistada com corridas, libera mais: Provisória 55, Habilitado 70, Motorista de app 90, Taxista 110, Carro oficial 130. *Os patamares e o critério (só corridas) são proposta, a ajustar.*
 - **Dano do carro:** buracos, quebra-molas e batidas. O dano reduz a velocidade máxima. Com 100%, o carro quebra e o guincho cobra.
 - **Atenção do Estado (★ a ★★★★★):** sobe a cada infração e cai com o tempo andando na linha.
 
@@ -85,14 +86,15 @@ Cada item do banco de piadas marcado como (obs) vira um sistema que aparece pela
 
 ## Controles
 
-- **Celular deitado**, com os dois polegares, como os GTAs de celular. *(A confirmar com o Rafael: o GDD antigo era de celular em pé, com uma mão.)*
-- Polegar esquerdo: volante (arrastar para os lados).
+- **Celular deitado**, com os dois polegares (confirmado pelo Rafael em 08/12).
+- Polegar esquerdo: **volante desenhado no canto esquerdo**, que se gira com o dedo (pedido do Rafael em 08/12). Tocar longe do volante e arrastar para os lados também funciona.
 - Polegar direito: acelerar, frear/ré, freio de mão. Botões pequenos para buzina e farol.
 - No computador: setas ou WASD, espaço para o freio de mão, H para buzina e F para o farol.
 
 ## Direção de arte e câmera
 
-- Câmera de cima, sempre com o norte para cima, como no GTA2. Ela se afasta quando o carro corre.
+- Câmera de cima. **O mapa gira em volta do carro**, que aponta sempre para cima (pedido do Rafael em 08/12). O minimapa gira junto.
+- **Zoom atrelado à velocidade**, como no GTA2: parado, a câmera fica perto; acelerando, ela se afasta (pedido do Rafael em 08/12).
 - Protótipo com formas geométricas e cores chapadas. Na versão final, estilo charge (cabeças grandes, cores chapadas), como já decidido.
 
 ## Tecnologia
@@ -110,3 +112,4 @@ Cada item do banco de piadas marcado como (obs) vira um sistema que aparece pela
 
 - **11 a 13/11/2026:** Fase 1 como trajetos com rolagem e minijogos (ver `docs/legado/gdd-fase1.md`).
 - **08/12/2026:** Rafael define o GTA2 como referência. O jogo vira sandbox. Protótipo v0.1 da cidade.
+- **08/12/2026, primeiras impressões do Rafael na v0.1:** carro rápido demais (quer nível de aprendiz, ficando mais rápido com a evolução), o mapa deve girar em vez do carro, volante no canto esquerdo com a tela deitada, zoom atrelado à velocidade. Tudo feito na v0.2.
